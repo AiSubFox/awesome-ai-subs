@@ -1,0 +1,24 @@
+name: 网站申请转 PR
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+concurrency:
+  group: site-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  propose:
+    if: github.event.repository.default_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: main
+          persist-credentials: false
+      - run: node scripts/run.mjs submit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

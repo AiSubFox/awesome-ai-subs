@@ -1,0 +1,49 @@
+name: 提交网站
+description: 申请加入 AiSubFox 商家目录
+title: "[收录] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        内容完全公开。每次提交一个站点，不要提供账号、订单、密码、凭据或带推广参数的链接。
+        请填写无需登录即可查看的页面。申请通过后先进入目录，价格与库存由 AiSubFox 另行核实。
+  - type: input
+    id: name
+    attributes:
+      label: 站点名称
+      placeholder: "示例订阅"
+      description: 2 至 40 个字符，使用中英文、数字、空格或常见名称符号。
+    validations:
+      required: true
+  - type: input
+    id: home
+    attributes:
+      label: 网站首页
+      placeholder: "https://example.com/"
+      description: 只填写 HTTPS 首页，保留真实域名，不添加参数。
+    validations:
+      required: true
+  - type: input
+    id: product
+    attributes:
+      label: 公开商品页
+      placeholder: "https://example.com/products/plus"
+      description: 与首页同域或其子域，无需登录，不含参数、锚点或短链接。
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 主营服务
+      options:
+        - ChatGPT
+        - Claude
+        - Gemini
+        - Grok
+        - Cursor
+        - App Store
+        - API 中转
+        - 多品牌订阅
+        - 其他订阅
+    validations:
+      required: true
