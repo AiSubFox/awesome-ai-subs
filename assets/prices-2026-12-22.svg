@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="428" viewBox="0 0 1200 428" role="img" aria-labelledby="title desc">
+<title id="title">AiSubFox｜四款 AI 订阅的月付报价分布</title>
+<desc id="desc">2026 年 12 月 22 日，ChatGPT Plus、Claude Pro、Gemini Pro、Grok Plus 的月付标价中位数分别为 118、151、152.5、78 元。点为中位数，线为样本范围。</desc>
+<defs>
+<linearGradient id="bg" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#101217"/><stop offset="0.64" stop-color="#191b25"/><stop offset="1" stop-color="#222440"/></linearGradient>
+<linearGradient id="stripe"><stop stop-color="#7595ff"/><stop offset="1" stop-color="#b3a1ff"/></linearGradient>
+</defs>
+<rect width="1200" height="428" rx="24" fill="url(#bg)"/>
+<path d="M43 34l15 8 10-5 10 5 15-8-4 23-21 13-21-13Z" fill="url(#stripe)"/>
+<path d="M51 49l10 5-2 3-7-4Zm34 0-10 5 2 3 7-4Z" fill="#171928"/>
+<g font-family="Inter,Arial,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" fill="#f4f6ff">
+<text x="106" y="63" font-size="32" font-weight="700" letter-spacing="-.9">AiSubFox</text>
+<path d="M284 37v30" stroke="#505567"/>
+<text x="309" y="62" font-size="26" font-weight="600">热门 AI 会员月付标价</text>
+<text x="1153" y="60" text-anchor="end" font-size="21" fill="#c3c9e7" letter-spacing="1.5">2026.12.22</text>
+<line x1="42" y1="92" x2="1158" y2="92" stroke="#414559"/>
+<g font-size="20" fill="#b5bfd6"><text x="46" y="130">套餐</text><text x="846" y="130">样本区间</text><text x="1154" text-anchor="end" y="130">中位数</text></g>
+<path d="M296 149v207" stroke="#3e4459" stroke-dasharray="3 5"/><text x="296" y="130" text-anchor="middle" fill="#adb7ce" font-size="19">¥50</text>
+<path d="M462 149v207" stroke="#3e4459" stroke-dasharray="3 5"/><text x="462" y="130" text-anchor="middle" fill="#adb7ce" font-size="19">¥100</text>
+<path d="M628 149v207" stroke="#3e4459" stroke-dasharray="3 5"/><text x="628" y="130" text-anchor="middle" fill="#adb7ce" font-size="19">¥150</text>
+<path d="M794 149v207" stroke="#3e4459" stroke-dasharray="3 5"/><text x="794" y="130" text-anchor="middle" fill="#adb7ce" font-size="19">¥200</text>
+<text x="46" y="182" font-size="25" font-weight="600">ChatGPT Plus</text>
+<rect x="485.24" y="170" width="192.55999999999995" height="8" rx="4" fill="url(#stripe)"/>
+<circle cx="521.76" cy="174" r="9" fill="white" stroke="#8e98ff" stroke-width="4"/>
+<text x="846" y="182" font-size="24" fill="#d5dbed">¥107–165</text><text x="1154" y="183" text-anchor="end" font-size="29" fill="#e2e6ff" font-weight="700">¥118</text>
+<text x="46" y="236" font-size="25" font-weight="600">Claude Pro</text>
+<rect x="588.16" y="224" width="202.51999999999998" height="8" rx="4" fill="url(#stripe)"/>
+<circle cx="631.3199999999999" cy="228" r="9" fill="white" stroke="#8e98ff" stroke-width="4"/>
+<text x="846" y="236" font-size="24" fill="#d5dbed">¥138–199</text><text x="1154" y="237" text-anchor="end" font-size="29" fill="#e2e6ff" font-weight="700">¥151</text>
+<text x="46" y="290" font-size="25" font-weight="600">Gemini Pro</text>
+<rect x="545" y="278" width="245.67999999999995" height="8" rx="4" fill="url(#stripe)"/>
+<circle cx="636.3" cy="282" r="9" fill="white" stroke="#8e98ff" stroke-width="4"/>
+<text x="846" y="290" font-size="24" fill="#d5dbed">¥125–199</text><text x="1154" y="291" text-anchor="end" font-size="29" fill="#e2e6ff" font-weight="700">¥152.5</text>
+<text x="46" y="344" font-size="25" font-weight="600">Grok Plus</text>
+<rect x="299.32" y="332" width="122.83999999999997" height="8" rx="4" fill="url(#stripe)"/>
+<circle cx="388.96" cy="336" r="9" fill="white" stroke="#8e98ff" stroke-width="4"/>
+<text x="846" y="344" font-size="24" fill="#d5dbed">¥51–88</text><text x="1154" y="345" text-anchor="end" font-size="29" fill="#e2e6ff" font-weight="700">¥78</text>
+<path d="M42 372H1158" stroke="#393d51"/><text x="46" y="407" font-size="19" fill="#b5bfd6">人民币 / 月 · 不含另收的手续费</text><text x="1154" y="407" text-anchor="end" font-size="19" fill="#b5bfd6">样本数依次为 11、6、6、3</text></g></svg>
