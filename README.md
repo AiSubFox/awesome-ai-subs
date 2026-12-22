@@ -1,5 +1,9 @@
 # AiSubFox · ChatGPT、Claude、Gemini 与 Grok 订阅比价
 
+AiSubFox 提供 AI 会员订阅价格对比、公开商家目录与历史报价样本。按实际订阅周期、购买方式和支付费用比较同类套餐，历史标价可追溯至商家商品页。
+
+[ChatGPT Plus 最新比价](https://aisubfox.com/plan/plus) · [Claude Pro 最新比价](https://aisubfox.com/plan/claude) · [Gemini Pro 最新比价](https://aisubfox.com/plan/gemini) · [官方订阅价](https://aisubfox.com/official-prices) · [AI 会员开通与续费指南](https://github.com/AiSubFox/ai-sub-guide)
+
 **ChatGPT Plus 一个月多少钱？** 12 月 22 日查到的 11 家商家标价为 **¥107–165**，中位数 **¥118**。如果你要给原账号续费，先确认新购价是否适用，再算手续费。
 
 [**查 16 种套餐**](#月付价格表) · [**90 条报价明细**](./docs/prices-2026-12-22.md) · [**GPT 充值与续费（关联商家）**](https://gptpro.shop/gpt-price/?utm_source=github&utm_medium=referral&utm_campaign=awesome_ai_subs) · [**API 比价**](#api-中转站怎么比价) · [**提交网站**](https://github.com/AiSubFox/awesome-ai-subs/issues/new?template=site.yml)
