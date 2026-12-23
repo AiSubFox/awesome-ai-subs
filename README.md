@@ -49,7 +49,15 @@ AiSubFox 提供 AI 会员订阅价格对比、公开商家目录与历史报价�
 | [Grok Super](./docs/prices-2026-12-22.md#grok-super) | 4 | ¥660 | **¥783** | ¥799 |
 | [Grok Ultra](./docs/prices-2026-12-22.md#grok-ultra) | 3 | ¥1,288 | **¥1,555** | ¥1,580 |
 
+**Claude 档位说明（2026 年 12 月 23 日核对）：** 表中 Max 5x、Max 20x 保留 12 月 22 日采样时的商家标签；官方已将 Max 20x 改称 Ultra，目前每周用量为 Pro 的 10 倍，已验证账户无 5 小时上限。不要仅凭旧标签判断权益或折扣。[官方 Ultra 说明](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan) · [Claude 档位和 API 赠额比较](https://github.com/AiSubFox/ai-sub-guide/blob/main/docs/claude-grok.md#max-20x-改名后怎么选api-赠额能抵会员费吗)
+
 Gemini Plus 只找到一份可核对的报价，仅供参考。不同地区、个人账号与共享席位的权益可能不同。样本最低价不代表所有人都能购买，也不代表全网最低价。
+
+### ¥118 的中位数就是原账号续费价吗？
+
+不是。12 月 22 日的 11 条 Plus 标价中，7 条商品页显示有货、1 条库存紧张、3 条未标明库存。该中位数没有按新购、续费、账户地区、交付方式或登录凭证要求重新分组，不能当作原账号可安全续费的成交价，也不代表现在有货。
+
+比较时应先筛出自己符合资格的同档、同地区、同账期报价，再核对实付、续费条件和可用库存。若商家要求提供密码、验证码、Cookie 或登录会话，不应将其视为安全可用的续费方案。[OpenAI 个人账号使用政策](https://help.openai.com/en/articles/10471989-openai-account-sharing-policy) · [账号安全说明](https://help.openai.com/en/articles/8304786-keeping-your-openai-account-secure) · [查看 Plus 历史样本](./docs/prices-2026-12-22.md#chatgpt-plus)。
 
 ### 同样写着 Plus，为什么能差几十元？
 
