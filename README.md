@@ -133,6 +133,12 @@ Gemini Plus 只找到一份可核对的报价，仅供参考。不同地区、�
 
 B 的输入单价更高，但本例输出量较大，整月反而便宜 ¥2。把自己的用量代入后，再用同一组请求对照首字响应时间、成功率和实际扣费。
 
+### 已有会员的 API 赠额，怎么计入比价？
+
+将 API **标价、赠额抵扣、实际新增支出** 分开记录。2026 年 12 月 24 日核对，OpenAI 合资格 Pro 100/200/500 和付费 Business 席位有专属 API 赠额，Claude 合资格 Max、Ultra 和 Team 也有相应赠额。这些余额仅用于各自关联的官方 API 组织，并非第三方中转优惠或可提现余额，亦不能抵交互式 Codex 或 Claude Code 用量。[OpenAI 条款](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions) · [Claude 条款](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)
+
+假设已经支付会员费，某月符合条件的官方 API 计价 $40，实际可用赠额 $25，则剩余应由其他 API 余额覆盖的金额是 $15；官方公开费率仍是原价。一旦赠额到期或资格变化，新增支出也会变化。比较前先核对组织、赠额到期和付费余额，不把这个例子混入上方商家报价样本。[查看 ChatGPT Pro 赠额与账单核对方法](https://github.com/AiSubFox/ai-sub-guide/blob/main/docs/chatgpt-pro.md#chatgpt-pro-送的-api-额度能抵会员费吗)
+
 **官方 API 价格**　[OpenAI](https://developers.openai.com/api/docs/pricing) · [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) · [Gemini](https://ai.google.dev/gemini-api/docs/pricing) · [xAI](https://docs.x.ai/developers/models)
 
 ## 付款后没有到账
