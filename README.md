@@ -139,6 +139,8 @@ B 的输入单价更高，但本例输出量较大，整月反而便宜 ¥2。�
 
 假设已经支付会员费，某月符合条件的官方 API 计价 $40，实际可用赠额 $25，则剩余应由其他 API 余额覆盖的金额是 $15；官方公开费率仍是原价。一旦赠额到期或资格变化，新增支出也会变化。比较前先核对组织、赠额到期和付费余额，不把这个例子混入上方商家报价样本。[查看 ChatGPT Pro 赠额与账单核对方法](https://github.com/AiSubFox/ai-sub-guide/blob/main/docs/chatgpt-pro.md#chatgpt-pro-送的-api-额度能抵会员费吗)
 
+**Google 开发者赠额也要单独计算。** 2026 年 12 月 25 日核对，符合资格的 Google AI Pro、Ultra 5x、Ultra 20x 对应每月 $10、$40、$100 Cloud 赠额，可抵符合条件的官方 Gemini API 等服务。发放周期以首次激活开发者福利的日期为起点；兑换至当地币种的金额可能随汇率变化，不等同于商家会员报价打折或给家庭成员平均分配的点数。核对实际账单账户、余额和有效期后再算新增支出。[官方福利条款](https://developers.google.com/profile/help/benefits) · [Google AI 赠额与订阅指南](https://github.com/AiSubFox/ai-sub-guide/blob/main/docs/gemini-sharing.md#google-ai-每月开发者赠额什么时候到账)。
+
 **官方 API 价格**　[OpenAI](https://developers.openai.com/api/docs/pricing) · [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) · [Gemini](https://ai.google.dev/gemini-api/docs/pricing) · [xAI](https://docs.x.ai/developers/models)
 
 ## 付款后没有到账
