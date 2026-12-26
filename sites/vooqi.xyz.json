@@ -3,5 +3,6 @@
   "home": "https://vooqi.xyz/",
   "product": "https://vooqi.xyz/home",
   "category": "API 中转",
+  "categories": ["API 中转"],
   "issue": 3
 }

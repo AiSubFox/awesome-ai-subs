@@ -3,5 +3,6 @@
   "home": "https://compare.mengzeshop.com/",
   "product": "https://compare.mengzeshop.com/p/chatgpt-plus/",
   "category": "多品牌订阅",
+  "categories": ["多品牌订阅", "ChatGPT", "Claude", "Gemini", "Grok", "Cursor"],
   "issue": 1
 }

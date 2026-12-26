@@ -4,7 +4,7 @@ import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { compile, submit, fromIssue } from "./directory.mjs";
-import { canonical, validateFeed } from "./schema.mjs";
+import { canonical, validateFeed, byService, types } from "./schema.mjs";
 
 const repo = "AiSubFox/awesome-ai-subs",
   rev = "a".repeat(40);
@@ -18,8 +18,9 @@ const withServices = (services) => ({
   body: issue.body.replace("ChatGPT", services),
 });
 
-test("多选逐项校验，单选和多选都生成原格式的目录记录", () => {
+test("单选和多选均保留全部服务，兼容旧的汇总分类", () => {
   assert.equal(row.category, "ChatGPT");
+  assert.deepEqual(row.categories, ["ChatGPT"]);
   for (const choices of [
     "ChatGPT, Claude, Gemini",
     "Claude,Gemini",
@@ -30,16 +31,51 @@ test("多选逐项校验，单选和多选都生成原格式的目录记录", ()
     assert.deepEqual(fromIssue(withServices(choices)), {
       ...row,
       category: "多品牌订阅",
+      categories: choices.split(/[,，、\n]/u).map((value) => value.trim()),
     });
   }
   for (const choices of ["ChatGPT, API 中转", "API 中转, ChatGPT, Claude"]) {
     assert.deepEqual(fromIssue(withServices(choices)), {
       ...row,
       category: "API 中转",
+      categories: choices.split(", "),
     });
   }
   assert.throws(() => canonical({ ...row, category: ["ChatGPT", "Claude"] }));
   assert.throws(() => canonical({ ...row, category: "ChatGPT, Claude" }));
+});
+
+test("兼容旧数据，拒绝无效服务列表或额外字段", () => {
+  const { categories, ...legacy } = row;
+  assert.deepEqual(canonical(legacy), row);
+  for (const invalid of [[], null, {}, "Claude", ["ChatGPT", "ChatGPT"], ["假分类"], [1], [["Claude"]]]) {
+    assert.throws(() => canonical({ ...row, categories: invalid }));
+  }
+  assert.throws(() => canonical({ ...row, injected: 1 }));
+  assert.throws(() => canonical({ ...row, categories: ["Claude"] }));
+});
+
+test("替换分类会移除旧归属，不把汇总分类加回筛选", () => {
+  const before = fromIssue(withServices("ChatGPT, Claude"));
+  const after = fromIssue(withServices("ChatGPT, Gemini"));
+  assert.equal(byService([before], "Claude").length, 1);
+  assert.equal(byService([after], "Claude").length, 0);
+  assert.equal(byService([after], "Gemini").length, 1);
+  assert.equal(byService([after], "多品牌订阅").length, 0);
+});
+
+test("每个非空选择组合经过同步后，只在选中的分类里出现一次", () => {
+  for (let mask = 1; mask < 2 ** types.length; mask++) {
+    const chosen = types.filter((_, n) => mask & (1 << n));
+    const selected = fromIssue(withServices(chosen.join(", ")));
+    const raw = JSON.parse(JSON.stringify(selected));
+    const { sites } = validateFeed({ schema: 1, repository: repo, revision: rev, sites: [raw] }, repo);
+    assert.deepEqual(sites[0].categories, chosen);
+    assert.equal(byService(sites).length, 1);
+    for (const service of types) {
+      assert.equal(byService(sites, service).length, chosen.includes(service) ? 1 : 0);
+    }
+  }
 });
 
 test("空值、重复项、未知项或附加内容不会发起任何 GitHub 请求", async () => {
@@ -78,7 +114,7 @@ test("Issue → 独立分支 → PR，仅合并后的文件生成目录", async 
     assert.fail(path);
   }
   const mixed = withServices("ChatGPT, Claude, API 中转");
-  const expected = { ...row, category: "API 中转" };
+  const expected = { ...row, category: "API 中转", categories: ["ChatGPT", "Claude", "API 中转"] };
   assert.equal(await submit(mock, repo, mixed), "已创建 PR #8");
   assert.equal(feed, null);
   assert.deepEqual(JSON.parse(content), expected);
