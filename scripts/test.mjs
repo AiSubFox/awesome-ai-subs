@@ -13,6 +13,46 @@ const issue = {
   body: "### 站点名称\n\n示例小店\n\n### 网站首页\n\nhttps://www.example.com/\n\n### 公开商品页\n\nhttps://shop.example.com/product/plus\n\n### 主营服务\n\nChatGPT",
 };
 const row = fromIssue(issue);
+const withServices = (services) => ({
+  ...issue,
+  body: issue.body.replace("ChatGPT", services),
+});
+
+test("多选逐项校验，单选和多选都生成原格式的目录记录", () => {
+  assert.equal(row.category, "ChatGPT");
+  for (const choices of [
+    "ChatGPT, Claude, Gemini",
+    "Claude,Gemini",
+    "ChatGPT、Claude",
+    "Claude，Grok",
+    "App Store\r\nCursor",
+  ]) {
+    assert.deepEqual(fromIssue(withServices(choices)), {
+      ...row,
+      category: "多品牌订阅",
+    });
+  }
+  for (const choices of ["ChatGPT, API 中转", "API 中转, ChatGPT, Claude"]) {
+    assert.deepEqual(fromIssue(withServices(choices)), {
+      ...row,
+      category: "API 中转",
+    });
+  }
+  assert.throws(() => canonical({ ...row, category: ["ChatGPT", "Claude"] }));
+  assert.throws(() => canonical({ ...row, category: "ChatGPT, Claude" }));
+});
+
+test("空值、重复项、未知项或附加内容不会发起任何 GitHub 请求", async () => {
+  let calls = 0;
+  for (const choices of [
+    "", ",", "ChatGPT,", "ChatGPT, ,Claude", "ChatGPT, ChatGPT",
+    "ChatGPT, 未知", "API 中转\n#123", "Claude, [链接](https://example.com)",
+  ]) {
+    await assert.rejects(submit(async () => { calls++; }, repo, withServices(choices)));
+  }
+  assert.equal(calls, 0);
+});
+
 test("Issue → 独立分支 → PR，仅合并后的文件生成目录", async () => {
   const calls = [];
   let content = null,
@@ -25,25 +65,29 @@ test("Issue → 独立分支 → PR，仅合并后的文件生成目录", async 
     if (path === "/git/refs") return { object: { sha: data.sha } };
     if (path === "/contents/sites/example.com.json") {
       assert.equal(data.branch, "submit/issue-7");
+      assert.match(data.message, /ChatGPT、Claude、API 中转/);
       content = Buffer.from(data.content, "base64").toString();
       return {};
     }
     if (path === "/pulls") {
       assert.equal(data.base, "main");
       assert.match(data.body, /Closes #7/);
+      assert.match(data.body, /ChatGPT、Claude、API 中转/);
       return { number: 8 };
     }
     assert.fail(path);
   }
-  assert.equal(await submit(mock, repo, issue), "已创建 PR #8");
+  const mixed = withServices("ChatGPT, Claude, API 中转");
+  const expected = { ...row, category: "API 中转" };
+  assert.equal(await submit(mock, repo, mixed), "已创建 PR #8");
   assert.equal(feed, null);
-  assert.deepEqual(JSON.parse(content), row);
+  assert.deepEqual(JSON.parse(content), expected);
   const folder = mkdtempSync(join(tmpdir(), "directory-"));
   try {
     assert.deepEqual(compile(folder, repo, rev).sites, []);
     writeFileSync(join(folder, "example.com.json"), content);
     feed = compile(folder, repo, rev);
-    assert.deepEqual(feed.sites, [row]);
+    assert.deepEqual(feed.sites, [expected]);
     writeFileSync(join(folder, "bad-name.json"), content);
     assert.throws(() => compile(folder, repo, rev));
   } finally {
@@ -137,13 +181,14 @@ test("只有创建 PR 被拒绝时才提供人工审核链接，不向 main 写�
     if (path === "/pulls") throw denied;
     return {};
   };
-  const result = await submit(mock, repo, issue);
+  const result = await submit(mock, repo, withServices("ChatGPT, Claude"));
   assert.match(result, /GitHub 返回 403/);
   const link = new URL(result.match(/\]\((https:[^)]*)\)/)[1]);
   assert.equal(link.origin, "https://github.com");
   assert.equal(link.pathname, "/" + repo + "/compare/main...submit/issue-7");
   assert.equal(link.searchParams.get("title"), "申请收录 example.com");
   assert.match(link.searchParams.get("body"), /^Closes #7\n/);
+  assert.match(link.searchParams.get("body"), /ChatGPT、Claude/);
   assert.deepEqual(writes, [
     ["POST", "/git/refs", "refs/heads/submit/issue-7"],
     ["PUT", "/contents/sites/example.com.json", "submit/issue-7"],

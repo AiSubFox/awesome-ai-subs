@@ -39,7 +39,8 @@ body:
     id: category
     attributes:
       label: 主营服务
-      description: "选一项。经营多个品牌可选「多品牌订阅」，提供模型接口选「API 中转」。"
+      description: "可多选，至少选一项。按实际业务勾选，例如同时选择 ChatGPT、Claude 和 API 中转。一个网站只需提交一次。"
+      multiple: true
       options:
         - ChatGPT
         - Claude
