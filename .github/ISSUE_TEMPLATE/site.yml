@@ -1,18 +1,21 @@
-name: 提交网站
-description: 申请加入 AiSubFox 商家目录
+name: 免费申请收录
+description: 提交 AI 订阅店或 API 中转站，填写四项公开信息，人工审核后加入 AiSubFox 目录。
 title: "[收录] "
 body:
   - type: markdown
     attributes:
       value: |
-        内容完全公开。每次提交一个站点，不要提供账号、订单、密码、凭据或带推广参数的链接。
-        请填写无需登录即可查看的页面。申请通过后先进入目录，价格与库存由 AiSubFox 另行核实。
+        **在标题的 `[收录]` 后写站名**，例如 `[收录] 示例订阅`。每个域名只提交一次。
+        先用无痕窗口打开商品页，确认访客不登录也能看到商品或 API 服务介绍。
+        [看两种填写示例](https://github.com/AiSubFox/awesome-ai-subs#%E6%8F%90%E4%BA%A4%E7%BD%91%E7%AB%99%E4%B8%8E%E7%BA%A0%E9%94%99) · [查重](https://github.com/AiSubFox/awesome-ai-subs/tree/main/sites) · [查我的申请](https://github.com/AiSubFox/awesome-ai-subs/issues?q=is%3Aissue%20author%3A%40me)
+
+        申请内容公开。不要贴订单、私人联系方式、密码、验证码、Cookie 或 API Key。
   - type: input
     id: name
     attributes:
       label: 站点名称
       placeholder: "示例订阅"
-      description: 2 至 40 个字符，使用中英文、数字、空格或常见名称符号。
+      description: "填页面上显示的名称，2 至 40 个字符，以文字或数字开头。不加网址、表情或广告语。"
     validations:
       required: true
   - type: input
@@ -20,21 +23,22 @@ body:
     attributes:
       label: 网站首页
       placeholder: "https://example.com/"
-      description: 只填写 HTTPS 首页，保留真实域名，不添加参数。
+      description: "只填 HTTPS 首页。店铺在平台上？这里填平台首页，下一栏填自己的店铺链接。"
     validations:
       required: true
   - type: input
     id: product
     attributes:
       label: 公开商品页
-      placeholder: "https://example.com/products/plus"
-      description: 与首页同域或其子域，无需登录，不含参数、锚点或短链接。
+      placeholder: "https://shop.example.com/plus"
+      description: "填同域或子域的商品、店铺或 API 服务说明页。不要填登录页、短链接或带 ? 和 # 的链接。"
     validations:
       required: true
   - type: dropdown
     id: category
     attributes:
       label: 主营服务
+      description: "选一项。经营多个品牌可选「多品牌订阅」，提供模型接口选「API 中转」。"
       options:
         - ChatGPT
         - Claude
@@ -47,3 +51,8 @@ body:
         - 其他订阅
     validations:
       required: true
+  - type: markdown
+    attributes:
+      value: |
+        点击 **Create（创建）** 后保留 Issue 编号。维护者会审核公开页面，收录后另行核价。
+        如需修正，请在原 Issue 补充正确链接，无需新建申请。
