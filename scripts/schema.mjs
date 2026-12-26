@@ -1,5 +1,5 @@
 // Shared data contract. Only public metadata. No network or dynamic code.
-const types = [
+export const types = Object.freeze([
   "ChatGPT",
   "Claude",
   "Gemini",
@@ -9,20 +9,28 @@ const types = [
   "API 中转",
   "多品牌订阅",
   "其他订阅",
-];
+]);
 function ensure(ok, message) {
   if (!ok) throw new Error(message);
 }
-// Only the application accepts multiple choices. The catalog stays on schema 1.
-export function parseServices(value) {
-  const services = value.split(/[,，、\n]/u).map((part) => part.trim());
+function checkedServices(services) {
   ensure(
-    services.length <= types.length &&
-      services.every((service) => types.includes(service)) &&
+    Array.isArray(services) && services.length > 0 && services.length <= types.length &&
+      Array.from(services).every((service) => types.includes(service)) &&
       new Set(services).size === services.length,
     "请选择有效且不重复的主营服务",
   );
-  return services;
+  return [...services];
+}
+export function parseServices(value) {
+  return checkedServices(value.split(/[,，、\n]/u).map((part) => part.trim()));
+}
+// A legacy category can be a summary. Only the explicit list drives filtering.
+export function servicesOf(site) {
+  return checkedServices(Object.hasOwn(site, "categories") ? site.categories : [site.category]);
+}
+export function byService(sites, selection = "") {
+  return selection ? sites.filter((row) => servicesOf(row).includes(selection)) : sites;
 }
 export function repoOK(value) {
   return (
@@ -67,7 +75,8 @@ export function canonical(raw) {
     raw &&
       typeof raw === "object" &&
       !Array.isArray(raw) &&
-      Object.keys(raw).sort().join(",") === "category,home,issue,name,product",
+      ["category", "home", "issue", "name", "product"].every((key) => Object.hasOwn(raw, key)) &&
+      Object.keys(raw).length === (Object.hasOwn(raw, "categories") ? 6 : 5),
     "字段不符",
   );
   const { name, issue, category } = raw;
@@ -89,7 +98,13 @@ export function canonical(raw) {
       (product.hostname === domain || product.hostname.endsWith("." + domain)),
     "请使用同域商品页",
   );
-  return { name, home: home.href, product: product.href, category, issue };
+  const categories = servicesOf(raw);
+  ensure(
+    categories.includes(category) ||
+      (category === "多品牌订阅" && categories.length > 1),
+    "汇总分类与主营服务不一致",
+  );
+  return { name, home: home.href, product: product.href, category, categories, issue };
 }
 export const domainOf = (s) => new URL(s.home).hostname.replace(/^www\./, "");
 export function validateFeed(feed, repo) {
