@@ -2,11 +2,15 @@
 
 AiSubFox 提供 AI 会员订阅价格对比、公开商家目录与历史报价样本。按实际订阅周期、购买方式和支付费用比较同类套餐，历史标价可追溯至商家商品页。
 
+> **经营 AI 订阅店或 API 中转站？** [免费申请收录 →](https://github.com/AiSubFox/awesome-ai-subs/issues/new?template=site.yml)　·　[看填写示例](#提交网站与纠错)　·　[查我的申请](https://github.com/AiSubFox/awesome-ai-subs/issues?q=is%3Aissue%20author%3A%40me)
+>
+> 准备好站名、首页、公开商品页和主营服务。登录 GitHub 填一次表，审核通过后进入社区目录。
+
 [ChatGPT Plus 最新比价](https://aisubfox.com/plan/plus) · [Claude Pro 最新比价](https://aisubfox.com/plan/claude) · [Gemini Pro 最新比价](https://aisubfox.com/plan/gemini) · [官方订阅价](https://aisubfox.com/official-prices) · [AI 会员开通与续费指南](https://github.com/AiSubFox/ai-sub-guide)
 
 **ChatGPT Plus 一个月多少钱？** 12 月 22 日查到的 11 家商家标价为 **¥107–165**，中位数 **¥118**。如果你要给原账号续费，先确认新购价是否适用，再算手续费。
 
-[**查 16 种套餐**](#月付价格表) · [**90 条报价明细**](./docs/prices-2026-12-22.md) · [**GPT 充值与续费（关联商家）**](https://gptpro.shop/gpt-price/?utm_source=github&utm_medium=referral&utm_campaign=awesome_ai_subs) · [**API 比价**](#api-中转站怎么比价) · [**提交网站**](https://github.com/AiSubFox/awesome-ai-subs/issues/new?template=site.yml)
+[**查 16 种套餐**](#月付价格表) · [**90 条报价明细**](./docs/prices-2026-12-22.md) · [**GPT 充值与续费（关联商家）**](https://gptpro.shop/gpt-price/?utm_source=github&utm_medium=referral&utm_campaign=awesome_ai_subs) · [**API 比价**](#api-中转站怎么比价)
 
 [![2026 年 12 月 22 日月付标价，ChatGPT Plus 中位数 118 元、Claude Pro 151 元、Gemini Pro 152.5 元、Grok Plus 78 元。点击查看商家原页。](./assets/prices-2026-12-22.svg)](./docs/prices-2026-12-22.md)
 
@@ -153,13 +157,34 @@ B 的输入单价更高，但本例输出量较大，整月反而便宜 ¥2。�
 
 ## 提交网站与纠错
 
-**[提交网站](https://github.com/AiSubFox/awesome-ai-subs/issues/new?template=site.yml)**　·　[查看审核进度](https://github.com/AiSubFox/awesome-ai-subs/pulls)　·　[已合并的社区目录](./sites/)　·　[维护者指南](./MAINTAINERS.md)
+### 怎样让 AiSubFox 收录我的网站？
 
-1. 每个域名提交一次，填写站点名、HTTPS 首页、同域公开商品页和主营服务。请去掉推广参数、查询字符串和锚点。
-2. 支持 ChatGPT、Claude、Gemini、Grok、Cursor、App Store、API 中转及其他订阅。维护者审核 PR 后合并。纠错或下架请在原 Issue 补充说明。
-3. 收录与核价分开处理。**本次采样的 14 家商家不计入社区收录数，除非另行提交并通过审核**。收录不代表推荐或担保。
+**1. 先用无痕窗口打开商品页。** 不登录商家账号，也能看出是哪家店、卖什么，就可以申请。订阅店可提交套餐详情页，API 中转站可提交模型、费率或服务说明页。每个域名提交一次，先在[社区目录](./sites/)查重。
 
-请勿提交订单截图、私人联系方式、密码、验证码、Cookie 或 API Key。拒绝仿冒、钓鱼及要求交出登录凭证的网站。
+**2. [打开免费申请表](https://github.com/AiSubFox/awesome-ai-subs/issues/new?template=site.yml)，照下表填写。** 登录 GitHub，在标题的 `[收录]` 后写站名，例如 `[收录] 示例订阅`。点击 **Create（创建）** 即可，无需改代码或自己发起合并。
+
+| 表单里的 4 项 | 订阅店示例 | API 中转站示例 |
+| --- | --- | --- |
+| 站点名称 | 示例订阅 | 示例云 API |
+| 网站首页 | `https://example.com/` | `https://example.org/` |
+| 公开商品页 | `https://shop.example.com/plus` | `https://example.org/models` |
+| 主营服务 | ChatGPT | API 中转 |
+
+将示例换成自己的信息。首页只填 HTTPS 域名，商品页可用同域或子域。多个品牌可以选「多品牌订阅」。如需说明自荐或代理关系，提交后在原申请下评论，表单正文只保留四项。
+
+**申请内容公开**，请勿填写订单、私人联系方式、密码、验证码、Cookie 或 API Key。
+
+**3. [查我的申请](https://github.com/AiSubFox/awesome-ai-subs/issues?q=is%3Aissue%20author%3A%40me)。** 提交后保留 Issue 编号。维护者核对公开页面，通过后将记录合并到[社区目录](./sites/)。在目录中找到自己的域名即表示已收录。官网展示要等同步，报价和库存另行核实。收录不代表推荐或担保。
+
+| 遇到的情况 | 怎么处理 |
+| --- | --- |
+| 商品链接带 `?ref=`、`#` 或使用短链接 | 换成没有参数和锚点的完整 HTTPS 地址，打开确认仍能看到商品 |
+| 打开后要求登录、卡在验证页或跳到无关页面 | 换一个访客能直接查看的同域套餐页或服务说明页 |
+| 没有生成审核请求，或需要改链接、纠错、下架 | 在原 Issue 补充说明，保留原编号，无需重复提交 |
+
+仿冒、钓鱼或要求用户交出第三方登录凭据的网站不予收录。历史采样商家需单独申请，采样本身不计入社区目录。
+
+[**免费提交网站 →**](https://github.com/AiSubFox/awesome-ai-subs/issues/new?template=site.yml)　·　[浏览全部申请](https://github.com/AiSubFox/awesome-ai-subs/issues?q=is%3Aissue)　·　[维护者指南](./MAINTAINERS.md)
 
 ---
 

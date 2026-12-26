@@ -56,13 +56,9 @@ export function client(repo, token) {
     });
     if (missing && res.status === 404) return null;
     if (!res.ok)
-      throw Error(
-        "GitHub API " +
-          method +
-          " " +
-          route.split("?")[0] +
-          " HTTP " +
-          res.status,
+      throw Object.assign(
+        Error(`GitHub API ${method} ${route.split("?")[0]} HTTP ${res.status}`),
+        { status: res.status },
       );
     return res.json();
   };
@@ -107,14 +103,19 @@ export async function submit(api, repo, issue) {
     if (existing?.content?.replace(/\s/g, "") !== content)
       throw Error("提交分支已变化，需人工检查");
   }
-  const pr = await api("POST", "/pulls", {
-    title: "申请收录 " + domain,
-    head,
-    base: "main",
-    body:
-      "Closes #" +
-      row.issue +
-      "\n\n请核对域名、商品页、服务范围及利益关系。确认 Files changed 仅含该域名的一个 JSON 文件，再手动合并。本站不自动采信价格、库存或用户评分。",
-  });
-  return "已创建 PR #" + pr.number;
+  const title = "申请收录 " + domain;
+  const body =
+    "Closes #" + row.issue +
+    "\n\n请核对域名、商品页、服务范围及利益关系。确认 Files changed 仅含该域名的一个 JSON 文件，再手动合并。本站不自动采信价格、库存或用户评分。";
+  try {
+    const pr = await api("POST", "/pulls", { title, head, base: "main", body });
+    return "已创建 PR #" + pr.number;
+  } catch (error) {
+    if (error?.status !== 403 || !repoOK(repo)) throw error;
+    // Only a denied PR creation can fall back, after the data branch exists.
+    const params = new URLSearchParams({ expand: "1", title, body });
+    const link = "https://github.com/" + repo + "/compare/main..." + head + "?" + params;
+    return "申请 #" + row.issue + " 已生成待审核分支，创建 PR 时 GitHub 返回 403。" +
+      "[手动创建审核 PR](" + link + ")。审核后合并才会收录。";
+  }
 }

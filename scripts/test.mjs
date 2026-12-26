@@ -122,3 +122,36 @@ test("所有下拉分类与数据协议一致", () => {
     );
   }
 });
+
+test("只有创建 PR 被拒绝时才提供人工审核链接，不向 main 写入", async () => {
+  const denied = Object.assign(new Error("Forbidden"), { status: 403 });
+  const writes = [];
+  const mock = async (method, path, data) => {
+    if (method === "GET") {
+      if (path === "/git/ref/heads/main") return { object: { sha: rev } };
+      if (path.startsWith("/pulls?")) return [];
+      return null;
+    }
+    writes.push([method, path, data.branch || data.ref]);
+    if (path === "/git/refs") return { object: { sha: rev } };
+    if (path === "/pulls") throw denied;
+    return {};
+  };
+  const result = await submit(mock, repo, issue);
+  assert.match(result, /GitHub 返回 403/);
+  const link = new URL(result.match(/\]\((https:[^)]*)\)/)[1]);
+  assert.equal(link.origin, "https://github.com");
+  assert.equal(link.pathname, "/" + repo + "/compare/main...submit/issue-7");
+  assert.equal(link.searchParams.get("title"), "申请收录 example.com");
+  assert.match(link.searchParams.get("body"), /^Closes #7\n/);
+  assert.deepEqual(writes, [
+    ["POST", "/git/refs", "refs/heads/submit/issue-7"],
+    ["PUT", "/contents/sites/example.com.json", "submit/issue-7"],
+    ["POST", "/pulls", undefined],
+  ]);
+  await assert.rejects(submit(async () => { throw denied; }, repo, issue), /Forbidden/);
+  await assert.rejects(submit(async (method, path, data) => {
+    if (path === "/pulls") throw Object.assign(new Error("Unavailable"), { status: 503 });
+    return mock(method, path, data);
+  }, repo, issue), /Unavailable/);
+});
