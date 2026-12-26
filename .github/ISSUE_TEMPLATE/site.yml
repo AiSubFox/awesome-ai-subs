@@ -9,6 +9,7 @@ body:
         先用无痕窗口打开商品页，确认访客不登录也能看到商品或 API 服务介绍。
         [看两种填写示例](https://github.com/AiSubFox/awesome-ai-subs#%E6%8F%90%E4%BA%A4%E7%BD%91%E7%AB%99%E4%B8%8E%E7%BA%A0%E9%94%99) · [查重](https://github.com/AiSubFox/awesome-ai-subs/tree/main/sites) · [查我的申请](https://github.com/AiSubFox/awesome-ai-subs/issues?q=is%3Aissue%20author%3A%40me)
 
+        只填下面四项。自荐、代理关系等说明请在创建后写到本申请的评论里。
         申请内容公开。不要贴订单、私人联系方式、密码、验证码、Cookie 或 API Key。
   - type: input
     id: name
