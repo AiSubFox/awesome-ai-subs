@@ -1,8 +1,11 @@
 import { readFileSync, readdirSync, lstatSync } from "node:fs";
 import { join } from "node:path";
-import { canonical, domainOf, validateFeed, repoOK } from "./schema.mjs";
+import { canonical, domainOf, parseServices, validateFeed, repoOK } from "./schema.mjs";
 
 export function fromIssue(issue) {
+  return parseApplication(issue).row;
+}
+function parseApplication(issue) {
   if (
     !Number.isSafeInteger(issue?.number) ||
     issue.number < 1 ||
@@ -15,14 +18,19 @@ export function fromIssue(issue) {
   const labels = ["站点名称", "网站首页", "公开商品页", "主营服务"];
   if (parts.shift() !== "" || parts.length !== 4)
     throw Error("请用收录表单重新提交");
-  const [name, home, product, category] = parts.map((s, i) => {
+  const [name, home, product, selection] = parts.map((s, i) => {
     const [title, ...body] = s.trim().split("\n"),
       value = body.join("\n").trim();
-    if (title !== labels[i] || !value || value.includes("\n"))
+    if (title !== labels[i] || !value || (title !== "主营服务" && value.includes("\n")))
       throw Error("表单字段不匹配");
     return value;
   });
-  return canonical({ name, home, product, category, issue: issue.number });
+  const services = parseServices(selection);
+  let category = services[0];
+  if (services.length > 1)
+    category = services.includes("API 中转") ? "API 中转" : "多品牌订阅";
+  const row = canonical({ name, home, product, category, issue: issue.number });
+  return { row, services };
 }
 export function compile(dir, repository, revision) {
   if (!lstatSync(dir).isDirectory()) throw Error("目录不存在");
@@ -65,7 +73,7 @@ export function client(repo, token) {
 }
 const encode = (data) => Buffer.from(data).toString("base64");
 export async function submit(api, repo, issue) {
-  const row = fromIssue(issue),
+  const { row, services } = parseApplication(issue),
     domain = domainOf(row);
   const file = "/contents/sites/" + domain + ".json",
     head = "submit/issue-" + row.issue;
@@ -80,6 +88,7 @@ export async function submit(api, repo, issue) {
   );
   if (pulls.length) return "已生成过 PR";
   const content = encode(JSON.stringify(row, null, 2) + "\n");
+  const summary = "\n\n主营服务（" + services.join("、") + "）";
   let ref = await api("GET", "/git/ref/heads/" + head, undefined, true);
   if (!ref)
     ref = await api("POST", "/git/refs", {
@@ -88,7 +97,7 @@ export async function submit(api, repo, issue) {
     });
   if (ref.object.sha === base) {
     await api("PUT", file, {
-      message: "申请收录 " + domain + " (#" + row.issue + ")",
+      message: "申请收录 " + domain + " (#" + row.issue + ")" + summary,
       content,
       branch: head,
     });
@@ -105,7 +114,7 @@ export async function submit(api, repo, issue) {
   }
   const title = "申请收录 " + domain;
   const body =
-    "Closes #" + row.issue +
+    "Closes #" + row.issue + summary +
     "\n\n请核对域名、商品页、服务范围及利益关系。确认 Files changed 仅含该域名的一个 JSON 文件，再手动合并。本站不自动采信价格、库存或用户评分。";
   try {
     const pr = await api("POST", "/pulls", { title, head, base: "main", body });

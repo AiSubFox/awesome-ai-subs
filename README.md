@@ -6,14 +6,14 @@
 
 1. 在[已收录目录](./sites/)查找你的域名。每个域名只需申请一次。
 2. 登录 GitHub，**[填写收录申请](https://github.com/AiSubFox/awesome-ai-subs/issues/new?template=site.yml)**。在标题的 `[收录]` 后写上站名。
-3. 按下表填写自己的信息，点击 **Create（创建）**。
+3. 按下表填写自己的信息。**主营服务可多选**，至少选一项，再点击 **Create（创建）**。
 
 | 填写项 | 订阅店示例 | API 中转站示例 |
 | --- | --- | --- |
 | 站点名称 | 示例订阅 | 示例云 API |
 | 网站首页 | `https://example.com/` | `https://example.org/` |
 | 公开商品页 | `https://shop.example.com/plus` | `https://example.org/models` |
-| 主营服务 | ChatGPT | API 中转 |
+| 主营服务 | ChatGPT、Claude、Gemini | API 中转 |
 
 两个链接都用 HTTPS，不能是短链接，也不能含 `?` 或 `#`。商品页可用首页的域名或其子域名。在平台开店时，分别填平台首页和自己的店铺链接。
 

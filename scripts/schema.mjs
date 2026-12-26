@@ -13,6 +13,17 @@ const types = [
 function ensure(ok, message) {
   if (!ok) throw new Error(message);
 }
+// Only the application accepts multiple choices. The catalog stays on schema 1.
+export function parseServices(value) {
+  const services = value.split(/[,，、\n]/u).map((part) => part.trim());
+  ensure(
+    services.length <= types.length &&
+      services.every((service) => types.includes(service)) &&
+      new Set(services).size === services.length,
+    "请选择有效且不重复的主营服务",
+  );
+  return services;
+}
 export function repoOK(value) {
   return (
     typeof value === "string" &&
