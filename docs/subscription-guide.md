@@ -80,6 +80,8 @@ Gemini Plus 只找到一份可核对的报价，仅供参考。不同地区、�
 
 先看当前会员到期日、自动续费状态和原扣款渠道。若商品只接受没有有效订阅的账号，就不能用该标价估算今天的续费成本。升级时还要区分整月新购和补差价，问清本次付款后新的到期日。
 
+已有 Pro 会员也不要把官方整月月费或第三方新购标价当作个人升档差价。以 [OpenAI 官方 Pro 方案说明](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers) 为准，先在本人账号「设置 → 我的套餐」核对可选档位、应付金额和生效日；通过 Apple 或 Google Play 订阅的，还需核对原商店。只有同档、同账期、同交付条件且无需交出登录凭据的报价才适合继续比较。
+
 [已有订阅怎么处理](https://github.com/AiSubFox/ai-sub-guide/blob/main/docs/chatgpt-plus.md) · [重复扣费怎么查](https://github.com/AiSubFox/ai-sub-guide/blob/main/docs/billing.md)
 
 </details>
