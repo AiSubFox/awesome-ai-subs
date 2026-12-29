@@ -53,6 +53,12 @@
 
 Gemini Plus 只找到一份可核对的报价，仅供参考。不同地区、个人账号与共享席位的权益可能不同。样本最低价不代表所有人都能购买，也不代表全网最低价。
 
+### 运营商赠送和普通月付价可以放在一起比吗？
+
+不应直接混算。2026 年 12 月 29 日核实，[Turkcell 官方的 Google AI Plus 活动](https://www.turkcell.com.tr/kampanyalar/marka-kampanyalari/marka-kampanyalari/google-ai-plus-kampanyasi)为符合条件的土耳其个人移动线路用户提供六个月无额外会员费用的权益，并非所有用户适用的 Gemini 月付标价，也不是 Pro 或 Ultra 的优惠。
+
+在比较表中应分别记录会员档位、适用地区和线路资格、赠送期限、现有线路成本、领取后是否替换旧订阅，以及赠送结束后的价格。已付手机套餐与新办线路的实际增量支出可能不同；已有 Google One 方案的用户还需核对容量变化和退费条件。不要将这种限资格权益计入 12 月 22 日的历史报价样本或中位数。[运营商官方 FAQ](https://www.turkcell.com.tr/herkeseuyguncozumler) · [已有订阅的注意事项](https://github.com/AiSubFox/ai-sub-guide/blob/main/docs/gemini-sharing.md)
+
 ### ¥118 的中位数就是原账号续费价吗？
 
 不是。12 月 22 日的 11 条 Plus 标价中，7 条商品页显示有货、1 条库存紧张、3 条未标明库存。该中位数没有按新购、续费、账户地区、交付方式或登录凭证要求重新分组，不能当作原账号可安全续费的成交价，也不代表现在有货。
