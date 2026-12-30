@@ -65,6 +65,10 @@ Gemini Plus 只找到一份可核对的报价，仅供参考。不同地区、�
 
 比较时应先筛出自己符合资格的同档、同地区、同账期报价，再核对实付、续费条件和可用库存。若商家要求提供密码、验证码、Cookie 或登录会话，不应将其视为安全可用的续费方案。[OpenAI 个人账号使用政策](https://help.openai.com/en/articles/10471989-openai-account-sharing-policy) · [账号安全说明](https://help.openai.com/en/articles/8304786-keeping-your-openai-account-secure) · [查看 Plus 历史样本](./prices-2026-12-22.md#chatgpt-plus)。
 
+### 能把成品账号价格与原账号订阅价格直接比较吗？
+
+不能。两者购买的是不同交付方式，而且首次登录并不能证明能长期控制账号。原注册人可能仍有恢复方式或已授权设备。公开目录审核和历史报价也不验证实际账号归属、授权或交付。不要将这类价格纳入本人账号官方订阅的可用报价；优先从服务商官方入口开通，不提供完整登录会话或验证码。[OpenAI 个人账号使用政策](https://help.openai.com/en/articles/10471989-openai-account-sharing-policy) · [账号安全指南](https://github.com/AiSubFox/ai-sub-guide/blob/main/docs/safety.md)
+
 ### 同样写着 Plus，为什么能差几十元？
 
 以 [GPTPro Shop 的 Plus 规格](https://gptpro.shop/gpt-price/?utm_source=github&utm_medium=referral&utm_campaign=awesome_ai_subs) 为例，采样时同一商家就有三种价格。页面中的地区名称沿用商家标注。
