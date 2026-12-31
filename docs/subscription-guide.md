@@ -59,6 +59,10 @@ Gemini Plus 只找到一份可核对的报价，仅供参考。不同地区、�
 
 在比较表中应分别记录会员档位、适用地区和线路资格、赠送期限、现有线路成本、领取后是否替换旧订阅，以及赠送结束后的价格。已付手机套餐与新办线路的实际增量支出可能不同；已有 Google One 方案的用户还需核对容量变化和退费条件。不要将这种限资格权益计入 12 月 22 日的历史报价样本或中位数。[运营商官方 FAQ](https://www.turkcell.com.tr/herkeseuyguncozumler) · [已有订阅的注意事项](https://github.com/AiSubFox/ai-sub-guide/blob/main/docs/gemini-sharing.md)
 
+### 临时赠额能当成月费折扣吗？
+
+不能。例如 [Perplexity Computer 的官方点数说明](https://www.perplexity.ai/help-center/en/articles/13838041-how-credits-work-on-perplexity)（2026 年 12 月 31 日核对）列出一次性限期赠额：特定付费方案、桌面客户端及 CLI 可用，未使用部分北京时间 2027 年 1 月 3 日 15:59 到期。它不降低会员账单，也不是可提现或第三方 API 余额。比较时分开记录订阅费、额外用量、赠额有效期与适用入口，只计算实际可能避免的额外费用。该案例不属于 12 月 22 日的历史报价样本。[费用计算示例](https://github.com/AiSubFox/ai-sub-guide/blob/main/docs/cost.md#临时赠额能抵订阅费吗)
+
 ### ¥118 的中位数就是原账号续费价吗？
 
 不是。12 月 22 日的 11 条 Plus 标价中，7 条商品页显示有货、1 条库存紧张、3 条未标明库存。该中位数没有按新购、续费、账户地区、交付方式或登录凭证要求重新分组，不能当作原账号可安全续费的成交价，也不代表现在有货。
