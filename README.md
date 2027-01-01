@@ -41,7 +41,7 @@
 | --- | --- | --- |
 | 会员订阅 | [AI账号乐园](./sites/wzyp.cn.json) | 支持新购还是原账号续费 |
 | 多品牌订阅比价 | [梦泽AI 好价航线](./sites/compare.mengzeshop.com.json) · [数卡星球](./sites/shukaplanet.com.json) | 套餐规格、交付方式、报价时间 |
-| API 中转 | [北洛API](./sites/beiluoxi.xyz.json) · [伍六七API](./sites/vooqi.xyz.json) | 计费单位、模型名称、缓存费率 |
+| API 中转 | [北洛API](./sites/beiluoxi.xyz.json) · [伍六七API](./sites/vooqi.xyz.json) · [小蓝助手 BlueDoAI](./sites/bluedoai.com.json) | 计费单位、模型名称、缓存费率 |
 
 ## 提交网站与纠错
 
