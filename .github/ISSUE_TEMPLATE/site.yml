@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **在标题的 `[收录]` 后写站名**，例如 `[收录] 示例订阅`。每个域名只提交一次。
+        **在标题的 `[收录]` 后写站名**，例如 `[收录] 示例订阅`。独立网站每域名一次；同平台不同独立店铺可分别提交，同一店铺不要重复提交。
         先用无痕窗口打开商品页，确认访客不登录也能看到商品或 API 服务介绍。
         [看两种填写示例](https://github.com/AiSubFox/awesome-ai-subs#%E6%8F%90%E4%BA%A4%E7%BD%91%E7%AB%99%E4%B8%8E%E7%BA%A0%E9%94%99) · [查重](https://github.com/AiSubFox/awesome-ai-subs/tree/main/sites) · [查我的申请](https://github.com/AiSubFox/awesome-ai-subs/issues?q=is%3Aissue%20author%3A%40me)
 
@@ -24,7 +24,7 @@ body:
     attributes:
       label: 网站首页
       placeholder: "https://example.com/"
-      description: "只填 HTTPS 首页。店铺在平台上？这里填平台首页，下一栏填自己的店铺链接。"
+      description: "只填 HTTPS 首页。店铺在平台上？这里填平台首页，下一栏填自己的店铺链接；每个独立店铺 ID 可单独申请。"
     validations:
       required: true
   - type: input
@@ -32,7 +32,7 @@ body:
     attributes:
       label: 公开商品页
       placeholder: "https://shop.example.com/plus"
-      description: "填同域或子域的商品、店铺或 API 服务说明页。不要填登录页、短链接或带 ? 和 # 的链接。"
+      description: "填同域或子域的公开商品或 API 服务页。已支持的平台（wzyp.cn、16688.com.cn）请填 /shop/店铺ID 的店铺主页，而非单品页。不要填登录页、短链接或带 ? 和 # 的链接。"
     validations:
       required: true
   - type: dropdown
