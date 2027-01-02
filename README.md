@@ -35,13 +35,9 @@
 
 ## 商家与中转站目录
 
-[官网商家目录](https://aisubfox.com/merchants)可按商家查看套餐和报价。[GitHub 社区目录](./sites/)保留通过审核的申请，便于追溯公开页面和业务范围。以下按服务举例，顺序不代表排名。
+在 AiSubFox [商家目录](https://aisubfox.com/merchants)、[订阅比价](https://aisubfox.com/compare)和[API 中转比价](https://aisubfox.com/api-gateways)中查询具体站点、套餐及公开报价。
 
-| 服务 | 社区收录记录 | 比较时先看 |
-| --- | --- | --- |
-| 会员订阅 | [AI账号乐园](./sites/wzyp.cn.json) | 支持新购还是原账号续费 |
-| 多品牌订阅比价 | [梦泽AI 好价航线](./sites/compare.mengzeshop.com.json) · [数卡星球](./sites/shukaplanet.com.json) | 套餐规格、交付方式、报价时间 |
-| API 中转 | [北洛API](./sites/beiluoxi.xyz.json) · [伍六七API](./sites/vooqi.xyz.json) · [小蓝助手 BlueDoAI](./sites/bluedoai.com.json) · [DODO Code](./sites/dodocode.top.json) | 计费单位、模型名称、缓存费率 |
+通过审核的站点资料统一保存在 [社区目录](./sites/)，便于追溯来源和提交纠错。README 仅提供项目介绍、查询入口及收录流程，不重复列出商家资料。
 
 ## 提交网站与纠错
 
