@@ -104,9 +104,27 @@ export function canonical(raw) {
       (category === "多品牌订阅" && categories.length > 1),
     "汇总分类与主营服务不一致",
   );
+  // Check raw URL before URL normalization can erase dot segments.
+  merchantKey({ home: raw.home, product: raw.product });
   return { name, home: home.href, product: product.href, category, categories, issue };
 }
 export const domainOf = (s) => new URL(s.home).hostname.replace(/^www\./, "");
+// Only reviewed marketplace routes can create more than one identity per host.
+// A product URL, arbitrary path or unrelated subdomain cannot create a shop ID.
+const marketplaces = new Set(["wzyp.cn", "16688.com.cn"]);
+export function merchantKey(site) {
+  const domain = domainOf(site);
+  if (!marketplaces.has(domain)) return domain;
+  const product = web(site.product, false);
+  const match = /^\/shop\/([a-z0-9]{1,64})\/?$/i.exec(product.pathname);
+  ensure(
+    product.hostname.replace(/^www\./, "") === domain &&
+      /^\/shop\//.test(product.pathname) && match &&
+      /^https:\/\/[a-z0-9.-]+\/shop\/[a-z0-9]+\/?$/i.test(site.product),
+    "平台申请请使用本店 /shop/店铺ID 公开页，不要使用商品页",
+  );
+  return domain + "--shop--" + match[1].toLowerCase();
+}
 export function validateFeed(feed, repo) {
   ensure(
     repoOK(repo) &&
@@ -122,9 +140,9 @@ export function validateFeed(feed, repo) {
     issues = new Set();
   const sites = feed.sites.map((raw) => {
     const row = canonical(raw),
-      domain = domainOf(row);
-    ensure(!seen.has(domain) && !issues.has(row.issue), "重复网站或申请");
-    seen.add(domain);
+      key = merchantKey(row);
+    ensure(!seen.has(key) && !issues.has(row.issue), "重复网站、店铺或申请");
+    seen.add(key);
     issues.add(row.issue);
     return row;
   });
