@@ -29,8 +29,8 @@ if (
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, result + "\n");
   if (result.includes("GitHub 返回 403"))
     console.warn("::warning::申请已保留，请在本次运行摘要中手动创建审核 PR。");
-  if (result === "域名已收录")
+  if (result === "域名已收录" || result === "店铺已收录")
     await api("POST", "/issues/" + event.issue.number + "/comments", {
-      body: "这个域名已经在目录中。若需纠错，请在本 Issue 说明变动，由维护者处理。",
+      body: result === "店铺已收录" ? "这个平台店铺 ID 已在目录中。不同独立店铺可单独申请。若需纠错，请在本 Issue 补充。" : "这个网站已经在目录中。若需纠错，请在本 Issue 说明变动，由维护者处理。",
     });
 } else throw Error("不支持的事件");
