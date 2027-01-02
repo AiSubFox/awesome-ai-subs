@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync, lstatSync } from "node:fs";
 import { join } from "node:path";
-import { canonical, domainOf, parseServices, validateFeed, repoOK } from "./schema.mjs";
+import { canonical, domainOf, merchantKey, parseServices, validateFeed, repoOK } from "./schema.mjs";
 
 export function fromIssue(issue) {
   if (
@@ -39,7 +39,10 @@ export function compile(dir, repository, revision) {
       if (!stat.isFile() || stat.size > 4096 || !file.endsWith(".json"))
         throw Error("目录仅接受普通 JSON 文件");
       const row = canonical(JSON.parse(readFileSync(path, "utf8")));
-      if (domainOf(row) + ".json" !== file) throw Error("文件名必须与域名匹配");
+      const key = merchantKey(row), domain = domainOf(row);
+      // Existing domain-named marketplace records remain readable; never overwrite them.
+      if (file !== key + ".json" && file !== domain + ".json")
+        throw Error("文件名必须与商家键或兼容旧域名匹配");
       return row;
     });
   return validateFeed({ schema: 1, repository, revision, sites }, repository);
@@ -70,13 +73,24 @@ export function client(repo, token) {
 const encode = (data) => Buffer.from(data).toString("base64");
 export async function submit(api, repo, issue) {
   const row = fromIssue(issue),
-    domain = domainOf(row);
-  const file = "/contents/sites/" + domain + ".json",
+    domain = domainOf(row), key = merchantKey(row);
+  const file = "/contents/sites/" + key + ".json",
     head = "submit/issue-" + row.issue;
   const main = await api("GET", "/git/ref/heads/main");
   const base = main.object.sha;
   if (await api("GET", file + "?ref=" + base, undefined, true))
-    return "域名已收录";
+    return key === domain ? "域名已收录" : "店铺已收录";
+  if (key !== domain) {
+    // A v1 marketplace row may still use the unqualified domain filename.
+    const legacy = await api("GET", "/contents/sites/" + domain + ".json?ref=" + base, undefined, true);
+    if (legacy) {
+      if (legacy.encoding !== "base64" || typeof legacy.content !== "string")
+        throw Error("旧店铺记录不可核对，需人工检查");
+      const existing = canonical(JSON.parse(Buffer.from(legacy.content, "base64").toString("utf8")));
+      if (domainOf(existing) !== domain) throw Error("旧店铺记录域名不匹配");
+      if (merchantKey(existing) === key) return "店铺已收录";
+    }
+  }
   const pulls = await api(
     "GET",
     "/pulls?state=all&head=" +
@@ -93,7 +107,7 @@ export async function submit(api, repo, issue) {
     });
   if (ref.object.sha === base) {
     await api("PUT", file, {
-      message: "申请收录 " + domain + " (#" + row.issue + ")" + summary,
+      message: "申请收录 " + key + " (#" + row.issue + ")" + summary,
       content,
       branch: head,
     });
@@ -108,10 +122,10 @@ export async function submit(api, repo, issue) {
     if (existing?.content?.replace(/\s/g, "") !== content)
       throw Error("提交分支已变化，需人工检查");
   }
-  const title = "申请收录 " + domain;
+  const title = "申请收录 " + key;
   const body =
     "Closes #" + row.issue + summary +
-    "\n\n请核对域名、商品页、利益关系和 categories 中的每项服务。确认 Files changed 仅含该域名的一个 JSON 文件，再手动合并。本站不自动采信价格、库存或用户评分。";
+    "\n\n请核对独立商家身份、店铺 ID（平台店铺）、公开商品页、利益关系和 categories 中的每项服务；同一家跨平台或自建站重复入口勿重复收录。确认 Files changed 仅含该商家键的一个 JSON 文件，再手动合并。本站不自动采信价格、库存或用户评分。";
   try {
     const pr = await api("POST", "/pulls", { title, head, base: "main", body });
     return "已创建 PR #" + pr.number;
