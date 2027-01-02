@@ -4,7 +4,7 @@ import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { compile, submit, fromIssue } from "./directory.mjs";
-import { canonical, validateFeed, byService, types } from "./schema.mjs";
+import { canonical, domainOf, merchantKey, validateFeed, byService, types } from "./schema.mjs";
 
 const repo = "AiSubFox/awesome-ai-subs",
   rev = "a".repeat(40);
@@ -235,4 +235,111 @@ test("只有创建 PR 被拒绝时才提供人工审核链接，不向 main 写�
     if (path === "/pulls") throw Object.assign(new Error("Unavailable"), { status: 503 });
     return mock(method, path, data);
   }, repo, issue), /Unavailable/);
+});
+
+const platformHome = "https://wzyp.cn/";
+const fakeShop = (id, number = 51, host = "wzyp.cn") => ({
+  number,
+  body: issue.body
+    .replace("https://www.example.com/", "https://" + host + "/")
+    .replace("https://shop.example.com/product/plus", "https://" + host + "/shop/" + id),
+});
+const feed = (sites) => ({ schema: 1, repository: repo, revision: rev, sites });
+
+test("同平台不同店铺允许并存，同ID大小写、www和末尾斜杠变体去重", () => {
+  const a = fromIssue(fakeShop("SAMPLE1")), b = fromIssue(fakeShop("SAMPLE2", 52));
+  const alias = fromIssue(fakeShop("sample1/", 53, "www.wzyp.cn"));
+  assert.equal(merchantKey(a), "wzyp.cn--shop--sample1");
+  assert.equal(merchantKey(alias), merchantKey(a));
+  assert.equal(domainOf(a), platformHome.slice(8, -1));
+  assert.equal(merchantKey(b), "wzyp.cn--shop--sample2");
+  assert.equal(merchantKey(fromIssue(fakeShop("SAMPLE1", 54, "16688.com.cn"))), "16688.com.cn--shop--sample1");
+  assert.equal(merchantKey(row), "example.com");
+  assert.deepEqual(validateFeed(feed([a, b]), repo).sites, [a, b]);
+  assert.equal(byService(validateFeed(feed([a, b]), repo).sites, "ChatGPT").length, 2);
+  assert.throws(() => validateFeed(feed([a, alias]), repo));
+  assert.throws(() => validateFeed(feed([a, { ...b, issue: a.issue }]), repo));
+});
+
+test("平台仅接受同域真实店铺形状，单商品、查询、路径花样不能生成店铺键", () => {
+  const a = fromIssue(fakeShop("SAMPLE1"));
+  for (const product of [
+    "https://wzyp.cn/",
+    "https://wzyp.cn/shop/",
+    "https://wzyp.cn/item/SAMPLE1",
+    "https://wzyp.cn/shop/SAMPLE1/item/abc",
+    "https://wzyp.cn/shop/SAMPLE1?ref=123",
+    "https://wzyp.cn/shop/SAMPLE1#foo",
+    "https://wzyp.cn/shop/%53AMPLE1",
+    "https://wzyp.cn/shop/SAMPLE1/../SAMPLE2",
+    "https://wzyp.cn/extra/../shop/SAMPLE1",
+    "https://wzyp.cn/shop/SAMPLE-1",
+    "https://wzyp.cn/shop/" + "a".repeat(65),
+    "https://sub.wzyp.cn/shop/SAMPLE1",
+    "https://wzyp.cn.evil.com/shop/SAMPLE1",
+  ]) {
+    assert.throws(() => canonical({ ...a, product }), product);
+  }
+  // An unreviewed domain isn't automatically a marketplace just by using /shop/.
+  const ordinary = { ...row, product: "https://www.example.com/shop/SAMPLE1" };
+  assert.equal(merchantKey(canonical(ordinary)), "example.com");
+  assert.throws(() => validateFeed(feed([ordinary, { ...ordinary, issue: 99, product: "https://www.example.com/shop/SAMPLE2" }]), repo));
+});
+
+test("编译器保留旧平台域名文件，新增不同店铺；拒绝重复文件和错名", () => {
+  const a = fromIssue(fakeShop("SAMPLE1")), b = fromIssue(fakeShop("SAMPLE2", 52));
+  const folder = mkdtempSync(join(tmpdir(), "marketplace-directory-"));
+  try {
+    const old = JSON.stringify(a);
+    writeFileSync(join(folder, "wzyp.cn.json"), old);
+    assert.deepEqual(compile(folder, repo, rev).sites, [a]);
+    writeFileSync(join(folder, "wzyp.cn--shop--sample2.json"), JSON.stringify(b));
+    assert.deepEqual(compile(folder, repo, rev).sites, [b, a]);
+    writeFileSync(join(folder, "wzyp.cn--shop--sample1.json"), old);
+    assert.throws(() => compile(folder, repo, rev));
+    rmSync(join(folder, "wzyp.cn--shop--sample1.json"));
+    writeFileSync(join(folder, "wzyp.cn--shop--wrong.json"), JSON.stringify(b));
+    assert.throws(() => compile(folder, repo, rev));
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test("新平台店铺独立建PR，已有旧域名文件同ID不写；坏旧数据拒绝", async () => {
+  const existing = fromIssue(fakeShop("SAMPLE1"));
+  const legacy = { encoding: "base64", content: Buffer.from(JSON.stringify(existing)).toString("base64") };
+  const writes = [];
+  const mock = async (method, path, data) => {
+    if (path === "/git/ref/heads/main") return { object: { sha: rev } };
+    if (method === "GET" && path.startsWith("/contents/sites/wzyp.cn.json?")) return legacy;
+    if (method === "GET" && path.startsWith("/pulls?")) return [];
+    if (method === "GET") return null;
+    writes.push({ method, path, data });
+    if (path === "/git/refs") return { object: { sha: rev } };
+    if (path === "/pulls") return { number: 87 };
+    if (path === "/contents/sites/wzyp.cn--shop--sample2.json") return {};
+    assert.fail(path);
+  };
+  assert.equal(await submit(mock, repo, fakeShop("sample1/", 52, "www.wzyp.cn")), "店铺已收录");
+  assert.deepEqual(writes, []);
+  assert.equal(await submit(mock, repo, fakeShop("SAMPLE2", 52)), "已创建 PR #87");
+  assert.deepEqual(writes.map(({method, path}) => [method, path]), [
+    ["POST", "/git/refs"], ["PUT", "/contents/sites/wzyp.cn--shop--sample2.json"], ["POST", "/pulls"],
+  ]);
+  assert.match(writes[2].data.title, /wzyp\.cn--shop--sample2/);
+  assert.deepEqual(JSON.parse(Buffer.from(writes[1].data.content, "base64").toString()), fromIssue(fakeShop("SAMPLE2", 52)));
+  let count = 0;
+  const bad = async (method, path) => {
+    if (method !== "GET") count++;
+    if (path === "/git/ref/heads/main") return { object: { sha: rev } };
+    if (path.includes("wzyp.cn.json?")) return { encoding: "none" };
+    return null;
+  };
+  await assert.rejects(submit(bad, repo, fakeShop("SAMPLE2", 52)));
+  assert.equal(count, 0);
+  assert.equal(await submit(async (method, path) => {
+    assert.equal(method, "GET");
+    if (path === "/git/ref/heads/main") return { object: { sha: rev } };
+    return { sha: rev };
+  }, repo, fakeShop("SAMPLE2", 52)), "店铺已收录");
 });
